@@ -1,17 +1,20 @@
-from dotenv import load_dotenv
 from langchain_groq import ChatGroq
+from dotenv import load_dotenv
 import streamlit as st
 import os
 
 load_dotenv()
-GROQ_API_KEY = os.getenv('GROQ_API_KEY')
-print(GROQ_API_KEY)  
 
-st.set_page_config(page_title='best chatbot', page_icon="🦈", layout="centered", initial_sidebar_state='expanded')
+st.title("🦈 Chatbot")
+llm = ChatGroq(model='llama-3.1-8b-instant', api_key=os.getenv('GROQ_API_KEY'))
 
-llm = ChatGroq(model='llama-3.1-8b-instant', temperature=0.2, api_key=GROQ_API_KEY)
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
 
-user_query = st.text_input("Please enter your question")
+user_query = st.text_input("Ask me anything...")
 
-response = llm.invoke(user_query)
-st.write(response.content)
+if st.button("Send"):
+    st.session_state.chat_history.append({"role": "user", "content": user_query})
+    response = llm.invoke(st.session_state.chat_history)
+    st.session_state.chat_history.append({"role": "assistant", "content": response.content})
+    st.write(f"Bot: {response.content}")

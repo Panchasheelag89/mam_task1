@@ -1,0 +1,13 @@
+user asks query
+      ↓
+query displayed on screen
+      ↓
+stored in chat history
+      ↓
+full chat history passed to LLM
+      ↓
+response received from LLM
+      ↓
+response displayed to user
+      ↓
+response stored in chat history
